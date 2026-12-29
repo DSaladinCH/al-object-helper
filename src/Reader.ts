@@ -1499,7 +1499,7 @@ export class Reader {
 
                     var outOfRange = true;
                     reader.licenseInformation?.licenseObjects.filter(l => l.objectType === alObject.objectType).forEach((licenseObject) => {
-                        if (alObject.objectID >= licenseObject.rangeFrom && alObject.objectID <= licenseObject.rangeTo) {
+                        if (licenseObject.containsObjectID(alObject.objectID)) {
                             outOfRange = false;
                         }
                     });
