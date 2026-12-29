@@ -1,4 +1,4 @@
-import { ObjectType } from "../internal";
+import { ObjectType } from "../Objects/ObjectType";
 
 export class LicenseObject {
     objectType: ObjectType;
@@ -29,6 +29,11 @@ export class LicenseObject {
         this.moduleName = moduleName;
     }
 
+    containsObjectID(objectID: string): boolean {
+        const id = Number.parseInt(objectID, 10);
+        return id >= Number.parseInt(this.rangeFrom, 10) && id <= Number.parseInt(this.rangeTo, 10);
+    }
+
     static getObjectType(objectType: string): ObjectType | undefined {
         switch (objectType.toLowerCase()) {
             case "tabledata":
@@ -55,7 +60,6 @@ export class LicenseObject {
             case ObjectType.ReportExtension:
             case ObjectType.Enum:
             case ObjectType.EnumExtension:
-            case ObjectType.Query:
             case ObjectType.ControlAddIn:
             case ObjectType.Entitlement:
             case ObjectType.Interface:
